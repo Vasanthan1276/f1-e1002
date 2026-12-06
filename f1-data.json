@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T13:18:06.862455+00:00",
-  "generatedLocal": "Sun 06 Dec 2026, 09:18 PM",
+  "generatedAt": "2026-12-06T21:47:18.718116+00:00",
+  "generatedLocal": "Mon 07 Dec 2026, 05:47 AM",
   "season": 2026,
   "timezone": "Asia/Singapore",
   "config": {
@@ -878,7 +878,7 @@
   "driverStandings": [
     {
       "position": 1,
-      "points": 427.0,
+      "points": 442.0,
       "wins": 10,
       "code": "ANT",
       "givenName": "Andrea Kimi",
@@ -888,8 +888,8 @@
     },
     {
       "position": 2,
-      "points": 316.0,
-      "wins": 4,
+      "points": 341.0,
+      "wins": 5,
       "code": "VER",
       "givenName": "Max",
       "familyName": "Verstappen",
@@ -898,7 +898,7 @@
     },
     {
       "position": 3,
-      "points": 282.0,
+      "points": 292.0,
       "wins": 3,
       "code": "RUS",
       "givenName": "George",
@@ -908,17 +908,7 @@
     },
     {
       "position": 4,
-      "points": 275.0,
-      "wins": 1,
-      "code": "HAM",
-      "givenName": "Lewis",
-      "familyName": "Hamilton",
-      "name": "Lewis Hamilton",
-      "constructor": "Ferrari"
-    },
-    {
-      "position": 5,
-      "points": 274.0,
+      "points": 286.0,
       "wins": 3,
       "code": "NOR",
       "givenName": "Lando",
@@ -927,8 +917,18 @@
       "constructor": "McLaren"
     },
     {
+      "position": 5,
+      "points": 283.0,
+      "wins": 1,
+      "code": "HAM",
+      "givenName": "Lewis",
+      "familyName": "Hamilton",
+      "name": "Lewis Hamilton",
+      "constructor": "Ferrari"
+    },
+    {
       "position": 6,
-      "points": 256.0,
+      "points": 262.0,
       "wins": 1,
       "code": "LEC",
       "givenName": "Charles",
@@ -938,7 +938,7 @@
     },
     {
       "position": 7,
-      "points": 182.0,
+      "points": 200.0,
       "wins": 0,
       "code": "PIA",
       "givenName": "Oscar",
@@ -948,7 +948,7 @@
     },
     {
       "position": 8,
-      "points": 126.0,
+      "points": 130.0,
       "wins": 0,
       "code": "HAD",
       "givenName": "Isack",
@@ -968,7 +968,7 @@
     },
     {
       "position": 10,
-      "points": 52.0,
+      "points": 54.0,
       "wins": 0,
       "code": "GAS",
       "givenName": "Pierre",
@@ -998,7 +998,7 @@
     },
     {
       "position": 13,
-      "points": 23.0,
+      "points": 24.0,
       "wins": 0,
       "code": "BEA",
       "givenName": "Oliver",
@@ -1130,27 +1130,27 @@
   "constructorStandings": [
     {
       "position": 1,
-      "points": 709.0,
+      "points": 734.0,
       "wins": 13,
       "name": "Mercedes"
     },
     {
       "position": 2,
-      "points": 531.0,
+      "points": 545.0,
       "wins": 2,
       "name": "Ferrari"
     },
     {
       "position": 3,
-      "points": 456.0,
-      "wins": 4,
-      "name": "Red Bull"
+      "points": 486.0,
+      "wins": 3,
+      "name": "McLaren"
     },
     {
       "position": 4,
-      "points": 456.0,
-      "wins": 3,
-      "name": "McLaren"
+      "points": 485.0,
+      "wins": 5,
+      "name": "Red Bull"
     },
     {
       "position": 5,
@@ -1160,13 +1160,13 @@
     },
     {
       "position": 6,
-      "points": 87.0,
+      "points": 89.0,
       "wins": 0,
       "name": "Alpine F1 Team"
     },
     {
       "position": 7,
-      "points": 31.0,
+      "points": 32.0,
       "wins": 0,
       "name": "Haas F1 Team"
     },
@@ -1197,77 +1197,77 @@
   ],
   "lastRace": {
     "season": "2026",
-    "round": "22",
-    "name": "Qatar Grand Prix",
-    "date": "2026-11-29",
-    "time": "16:00:00Z",
-    "circuit": "Lusail International Circuit",
-    "location": "Lusail, Qatar",
+    "round": "23",
+    "name": "Abu Dhabi Grand Prix",
+    "date": "2026-12-06",
+    "time": "13:00:00Z",
+    "circuit": "Yas Marina Circuit",
+    "location": "Abu Dhabi, UAE",
     "results": [
       {
         "position": 1,
         "positionText": "1",
         "points": 25.0,
-        "code": "ANT",
-        "name": "Andrea Kimi Antonelli",
-        "familyName": "Antonelli",
-        "constructor": "Mercedes",
-        "status": "Finished",
-        "time": "1:23:58.209",
-        "fastestRank": "1",
-        "fastestLap": "1:25.407"
-      },
-      {
-        "position": 2,
-        "positionText": "2",
-        "points": 18.0,
-        "code": "RUS",
-        "name": "George Russell",
-        "familyName": "Russell",
-        "constructor": "Mercedes",
-        "status": "Finished",
-        "time": "+31.476",
-        "fastestRank": "5",
-        "fastestLap": "1:26.444"
-      },
-      {
-        "position": 3,
-        "positionText": "3",
-        "points": 15.0,
-        "code": "PIA",
-        "name": "Oscar Piastri",
-        "familyName": "Piastri",
-        "constructor": "McLaren",
-        "status": "Finished",
-        "time": "+33.017",
-        "fastestRank": "7",
-        "fastestLap": "1:26.533"
-      },
-      {
-        "position": 4,
-        "positionText": "4",
-        "points": 12.0,
         "code": "VER",
         "name": "Max Verstappen",
         "familyName": "Verstappen",
         "constructor": "Red Bull",
         "status": "Finished",
-        "time": "+34.254",
-        "fastestRank": "2",
-        "fastestLap": "1:26.142"
+        "time": "1:27:36.635",
+        "fastestRank": "1",
+        "fastestLap": "1:27.335"
       },
       {
-        "position": 5,
-        "positionText": "5",
-        "points": 10.0,
+        "position": 2,
+        "positionText": "2",
+        "points": 18.0,
+        "code": "PIA",
+        "name": "Oscar Piastri",
+        "familyName": "Piastri",
+        "constructor": "McLaren",
+        "status": "Finished",
+        "time": "+1.672",
+        "fastestRank": "6",
+        "fastestLap": "1:28.070"
+      },
+      {
+        "position": 3,
+        "positionText": "3",
+        "points": 15.0,
+        "code": "ANT",
+        "name": "Andrea Kimi Antonelli",
+        "familyName": "Antonelli",
+        "constructor": "Mercedes",
+        "status": "Finished",
+        "time": "+2.315",
+        "fastestRank": "8",
+        "fastestLap": "1:28.226"
+      },
+      {
+        "position": 4,
+        "positionText": "4",
+        "points": 12.0,
         "code": "NOR",
         "name": "Lando Norris",
         "familyName": "Norris",
         "constructor": "McLaren",
         "status": "Finished",
-        "time": "+39.131",
+        "time": "+8.790",
+        "fastestRank": "4",
+        "fastestLap": "1:27.949"
+      },
+      {
+        "position": 5,
+        "positionText": "5",
+        "points": 10.0,
+        "code": "RUS",
+        "name": "George Russell",
+        "familyName": "Russell",
+        "constructor": "Mercedes",
+        "status": "Finished",
+        "time": "+9.533",
         "fastestRank": "3",
-        "fastestLap": "1:26.171"
+        "fastestLap": "1:27.850"
       },
       {
         "position": 6,
@@ -1278,9 +1278,9 @@
         "familyName": "Hamilton",
         "constructor": "Ferrari",
         "status": "Finished",
-        "time": "+57.518",
-        "fastestRank": "8",
-        "fastestLap": "1:26.693"
+        "time": "+15.802",
+        "fastestRank": "2",
+        "fastestLap": "1:27.508"
       },
       {
         "position": 7,
@@ -1291,9 +1291,9 @@
         "familyName": "Leclerc",
         "constructor": "Ferrari",
         "status": "Finished",
-        "time": "+58.001",
-        "fastestRank": "6",
-        "fastestLap": "1:26.471"
+        "time": "+17.050",
+        "fastestRank": "5",
+        "fastestLap": "1:27.970"
       },
       {
         "position": 8,
@@ -1304,48 +1304,48 @@
         "familyName": "Hadjar",
         "constructor": "Red Bull",
         "status": "Finished",
-        "time": "+59.323",
-        "fastestRank": "4",
-        "fastestLap": "1:26.406"
+        "time": "+23.772",
+        "fastestRank": "7",
+        "fastestLap": "1:28.109"
       },
       {
         "position": 9,
         "positionText": "9",
         "points": 2.0,
-        "code": "LAW",
-        "name": "Liam Lawson",
-        "familyName": "Lawson",
-        "constructor": "RB F1 Team",
-        "status": "Lapped",
-        "time": "+22.479",
-        "fastestRank": "11",
-        "fastestLap": "1:27.296"
+        "code": "GAS",
+        "name": "Pierre Gasly",
+        "familyName": "Gasly",
+        "constructor": "Alpine F1 Team",
+        "status": "Finished",
+        "time": "+1:14.443",
+        "fastestRank": "19",
+        "fastestLap": "1:30.027"
       },
       {
         "position": 10,
         "positionText": "10",
         "points": 1.0,
-        "code": "BOR",
-        "name": "Gabriel Bortoleto",
-        "familyName": "Bortoleto",
-        "constructor": "Audi",
-        "status": "Lapped",
-        "time": "+27.015",
-        "fastestRank": "15",
-        "fastestLap": "1:27.928"
+        "code": "BEA",
+        "name": "Oliver Bearman",
+        "familyName": "Bearman",
+        "constructor": "Haas F1 Team",
+        "status": "Finished",
+        "time": "+1:23.174",
+        "fastestRank": "13",
+        "fastestLap": "1:28.953"
       },
       {
         "position": 11,
         "positionText": "11",
         "points": 0.0,
-        "code": "BEA",
-        "name": "Oliver Bearman",
-        "familyName": "Bearman",
-        "constructor": "Haas F1 Team",
-        "status": "Lapped",
-        "time": "+29.410",
-        "fastestRank": "14",
-        "fastestLap": "1:27.744"
+        "code": "COL",
+        "name": "Franco Colapinto",
+        "familyName": "Colapinto",
+        "constructor": "Alpine F1 Team",
+        "status": "Finished",
+        "time": "+1:25.366",
+        "fastestRank": "10",
+        "fastestLap": "1:28.587"
       },
       {
         "position": 12,
@@ -1355,62 +1355,62 @@
         "name": "Nico Hülkenberg",
         "familyName": "Hülkenberg",
         "constructor": "Audi",
-        "status": "Lapped",
-        "time": "+36.611",
+        "status": "Finished",
+        "time": "+1:26.310",
         "fastestRank": "12",
-        "fastestLap": "1:27.533"
+        "fastestLap": "1:28.816"
       },
       {
         "position": 13,
         "positionText": "13",
         "points": 0.0,
-        "code": "COL",
-        "name": "Franco Colapinto",
-        "familyName": "Colapinto",
-        "constructor": "Alpine F1 Team",
-        "status": "Lapped",
-        "time": "+45.128",
-        "fastestRank": "9",
-        "fastestLap": "1:26.722"
+        "code": "LAW",
+        "name": "Liam Lawson",
+        "familyName": "Lawson",
+        "constructor": "RB F1 Team",
+        "status": "Finished",
+        "time": "+1:26.852",
+        "fastestRank": "17",
+        "fastestLap": "1:29.659"
       },
       {
         "position": 14,
         "positionText": "14",
-        "points": 0.0,
-        "code": "GAS",
-        "name": "Pierre Gasly",
-        "familyName": "Gasly",
-        "constructor": "Alpine F1 Team",
-        "status": "Lapped",
-        "time": "+46.003",
-        "fastestRank": "10",
-        "fastestLap": "1:27.292"
-      },
-      {
-        "position": 15,
-        "positionText": "15",
         "points": 0.0,
         "code": "SAI",
         "name": "Carlos Sainz",
         "familyName": "Sainz",
         "constructor": "Williams",
         "status": "Lapped",
-        "time": "+1:18.293",
-        "fastestRank": "17",
-        "fastestLap": "1:28.539"
+        "time": "+25.512",
+        "fastestRank": "15",
+        "fastestLap": "1:29.357"
       },
       {
-        "position": 16,
-        "positionText": "16",
+        "position": 15,
+        "positionText": "15",
         "points": 0.0,
         "code": "CAM",
         "name": "Rafael Camara",
         "familyName": "Camara",
         "constructor": "Haas F1 Team",
         "status": "Lapped",
-        "time": "+1:35.662",
-        "fastestRank": "13",
-        "fastestLap": "1:27.596"
+        "time": "+27.573",
+        "fastestRank": "11",
+        "fastestLap": "1:28.799"
+      },
+      {
+        "position": 16,
+        "positionText": "16",
+        "points": 0.0,
+        "code": "ALO",
+        "name": "Fernando Alonso",
+        "familyName": "Alonso",
+        "constructor": "Aston Martin",
+        "status": "Lapped",
+        "time": "+28.556",
+        "fastestRank": "14",
+        "fastestLap": "1:29.172"
       },
       {
         "position": 17,
@@ -1421,61 +1421,61 @@
         "familyName": "Albon",
         "constructor": "Williams",
         "status": "Lapped",
-        "time": "+16.844",
-        "fastestRank": "16",
-        "fastestLap": "1:28.498"
+        "time": "+29.295",
+        "fastestRank": "9",
+        "fastestLap": "1:28.532"
       },
       {
         "position": 18,
         "positionText": "18",
+        "points": 0.0,
+        "code": "STR",
+        "name": "Lance Stroll",
+        "familyName": "Stroll",
+        "constructor": "Aston Martin",
+        "status": "Lapped",
+        "time": "+47.508",
+        "fastestRank": "16",
+        "fastestLap": "1:29.479"
+      },
+      {
+        "position": 19,
+        "positionText": "19",
         "points": 0.0,
         "code": "PER",
         "name": "Sergio Pérez",
         "familyName": "Pérez",
         "constructor": "Cadillac F1 Team",
         "status": "Lapped",
-        "time": "+1:09.861",
-        "fastestRank": "18",
-        "fastestLap": "1:28.557"
-      },
-      {
-        "position": 19,
-        "positionText": "19",
-        "points": 0.0,
-        "code": "BOT",
-        "name": "Valtteri Bottas",
-        "familyName": "Bottas",
-        "constructor": "Cadillac F1 Team",
-        "status": "Lapped",
-        "time": "+16.321",
-        "fastestRank": "22",
-        "fastestLap": "1:30.563"
+        "time": "+11.733",
+        "fastestRank": "20",
+        "fastestLap": "1:30.157"
       },
       {
         "position": 20,
         "positionText": "R",
         "points": 0.0,
-        "code": "ALO",
-        "name": "Fernando Alonso",
-        "familyName": "Alonso",
-        "constructor": "Aston Martin",
+        "code": "BOR",
+        "name": "Gabriel Bortoleto",
+        "familyName": "Bortoleto",
+        "constructor": "Audi",
         "status": "Retired",
         "time": "",
-        "fastestRank": "19",
-        "fastestLap": "1:29.309"
+        "fastestRank": "18",
+        "fastestLap": "1:29.754"
       },
       {
         "position": 21,
         "positionText": "R",
         "points": 0.0,
-        "code": "STR",
-        "name": "Lance Stroll",
-        "familyName": "Stroll",
-        "constructor": "Aston Martin",
+        "code": "BOT",
+        "name": "Valtteri Bottas",
+        "familyName": "Bottas",
+        "constructor": "Cadillac F1 Team",
         "status": "Retired",
         "time": "",
-        "fastestRank": "20",
-        "fastestLap": "1:30.214"
+        "fastestRank": "21",
+        "fastestLap": "1:31.568"
       },
       {
         "position": 22,
@@ -1487,8 +1487,8 @@
         "constructor": "RB F1 Team",
         "status": "Retired",
         "time": "",
-        "fastestRank": "21",
-        "fastestLap": "1:30.561"
+        "fastestRank": null,
+        "fastestLap": ""
       }
     ]
   },
