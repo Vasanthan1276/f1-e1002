@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T21:47:18.718116+00:00",
-  "generatedLocal": "Mon 07 Dec 2026, 05:47 AM",
+  "generatedAt": "2026-12-07T03:22:30.611467+00:00",
+  "generatedLocal": "Mon 07 Dec 2026, 11:22 AM",
   "season": 2026,
   "timezone": "Asia/Singapore",
   "config": {
@@ -898,7 +898,7 @@
     },
     {
       "position": 3,
-      "points": 292.0,
+      "points": 294.0,
       "wins": 3,
       "code": "RUS",
       "givenName": "George",
@@ -908,7 +908,7 @@
     },
     {
       "position": 4,
-      "points": 286.0,
+      "points": 284.0,
       "wins": 3,
       "code": "NOR",
       "givenName": "Lando",
@@ -1130,7 +1130,7 @@
   "constructorStandings": [
     {
       "position": 1,
-      "points": 734.0,
+      "points": 736.0,
       "wins": 13,
       "name": "Mercedes"
     },
@@ -1142,15 +1142,15 @@
     },
     {
       "position": 3,
-      "points": 486.0,
-      "wins": 3,
-      "name": "McLaren"
-    },
-    {
-      "position": 4,
       "points": 485.0,
       "wins": 5,
       "name": "Red Bull"
+    },
+    {
+      "position": 4,
+      "points": 484.0,
+      "wins": 3,
+      "name": "McLaren"
     },
     {
       "position": 5,
@@ -1247,19 +1247,6 @@
         "position": 4,
         "positionText": "4",
         "points": 12.0,
-        "code": "NOR",
-        "name": "Lando Norris",
-        "familyName": "Norris",
-        "constructor": "McLaren",
-        "status": "Finished",
-        "time": "+8.790",
-        "fastestRank": "4",
-        "fastestLap": "1:27.949"
-      },
-      {
-        "position": 5,
-        "positionText": "5",
-        "points": 10.0,
         "code": "RUS",
         "name": "George Russell",
         "familyName": "Russell",
@@ -1268,6 +1255,19 @@
         "time": "+9.533",
         "fastestRank": "3",
         "fastestLap": "1:27.850"
+      },
+      {
+        "position": 5,
+        "positionText": "5",
+        "points": 10.0,
+        "code": "NOR",
+        "name": "Lando Norris",
+        "familyName": "Norris",
+        "constructor": "McLaren",
+        "status": "Finished",
+        "time": "+13.790",
+        "fastestRank": "4",
+        "fastestLap": "1:27.949"
       },
       {
         "position": 6,
