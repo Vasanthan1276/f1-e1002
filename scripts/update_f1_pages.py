@@ -555,6 +555,9 @@ def build_standing_rows(rows: list[dict], driver: bool, limit: int | None = None
             f"<td><strong>{esc(label)}</strong>{f'<span>{esc(sub)}</span>' if sub else ''}</td>"
             f"<td class='pts'>{esc(fmt_points(row['points']))}</td></tr>"
         )
+    if not parts:
+        subject = "driver" if driver else "constructor"
+        return f'<tr><td colspan="3">No {subject} standings available.</td></tr>'
     return "".join(parts)
 
 
@@ -574,8 +577,19 @@ def generate_homeassistant(data: dict, title: str) -> str:
         for r in results[:10]
     ) or f'<tr><td colspan="4">{NO_RESULTS_TEXT}</td></tr>'
 
-    driver_leader = drivers[0] if drivers else {}
-    driver_p2 = drivers[1] if len(drivers) > 1 else {}
+    driver_snapshot = "<div class='muted'>No driver standings available.</div>"
+    if drivers:
+        leader = drivers[0]
+        driver_snapshot = (
+            f"<div class='leader'>{esc(leader['position'])}. {esc(leader['name'])}</div>"
+            f"<div class='leader-sub'>{esc(fmt_points(leader['points']))} pts</div>"
+        )
+        if len(drivers) > 1:
+            runner_up = drivers[1]
+            driver_snapshot += (
+                f"<div class='leader-sub' style='margin-top:8px'>P2: {esc(runner_up['name'])} "
+                f"• {esc(fmt_points(runner_up['points']))} pts</div>"
+            )
     constructor_top = constructors[:3]
 
     constructor_snapshot = "".join(
@@ -584,13 +598,16 @@ def generate_homeassistant(data: dict, title: str) -> str:
         for row in constructor_top
     ) or "<div class='muted'>No constructor standings available.</div>"
 
-    next_session_html = (
-        f"<div class='next-session-name'>{esc(next_session.get('name'))}</div>"
-        f"<div class='next-session-time'>{esc(next_session.get('local'))}</div>"
-        f"<div class='countdown'>{esc(next_session.get('countdown'))}</div>"
-        if next_session
-        else "<div class='next-session-name'>Race weekend complete</div>"
-    )
+    if next_session:
+        next_session_html = (
+            f"<div class='next-session-name'>{esc(next_session.get('name'))}</div>"
+            f"<div class='next-session-time'>{esc(next_session.get('local'))}</div>"
+            f"<div class='countdown'>{esc(next_session.get('countdown'))}</div>"
+        )
+    elif results and next_race.get("date") and last.get("date") == next_race["date"]:
+        next_session_html = "<div class='next-session-name'>Race weekend complete</div>"
+    else:
+        next_session_html = "<div class='next-session-name'>Session schedule unavailable</div>"
 
     updated = esc(data.get("generatedLocal", ""))
 
@@ -628,7 +645,7 @@ td.pos{{width:44px;font-weight:700}}td.pts{{width:65px;text-align:right;font-wei
   <div class="card"><img class="heroimg" src="calendar.bmp" alt="F1 next-race e-paper calendar"></div>
   <div class="card">
     <h2>Next Grand Prix</h2>
-    <div class="big">{esc(next_race.get('name','TBC'))}</div>
+    <div class="big">{esc(next_race.get('name') or 'Race calendar unavailable')}</div>
     <div class="muted">{esc(next_race.get('circuit'))} • {esc(next_race.get('location'))}</div>
 
     <div class="status-grid">
@@ -639,9 +656,7 @@ td.pos{{width:44px;font-weight:700}}td.pts{{width:65px;text-align:right;font-wei
 
       <div class="status-box">
         <div class="status-label">Driver championship</div>
-        <div class="leader">{esc(driver_leader.get('position',''))}. {esc(driver_leader.get('name','TBC'))}</div>
-        <div class="leader-sub">{esc(fmt_points(driver_leader.get('points',0)))} pts</div>
-        <div class="leader-sub" style="margin-top:8px">P2: {esc(driver_p2.get('name','TBC'))} • {esc(fmt_points(driver_p2.get('points',0)))} pts</div>
+        {driver_snapshot}
       </div>
 
       <div class="status-box">
