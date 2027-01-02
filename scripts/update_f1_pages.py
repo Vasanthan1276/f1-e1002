@@ -28,6 +28,8 @@ OUTPUT_DATA = ROOT / "f1-data.json"
 OUTPUT_HA = ROOT / "homeassistant.html"
 OUTPUT_INDEX = ROOT / "index.html"
 
+NO_RESULTS_TEXT = "No completed race result is available yet."
+
 USER_AGENT = "f1-e1002-static-mirror/1.0 (+GitHub Actions)"
 SESSION = requests.Session()
 SESSION.headers.update({"User-Agent": USER_AGENT})
@@ -252,6 +254,28 @@ def last_race_from(payload: dict) -> dict:
     }
 
 
+def fetch_last_race(season: int, calendar_payload: dict, has_standings: bool) -> dict:
+    try:
+        payload = fetch_json(f"{JOLPICA_BASE}/{season}/last/results.json")
+    except requests.HTTPError as error:
+        if error.response is None or error.response.status_code != 404:
+            raise
+
+        # A new season has no "last" result until its first race.
+        races = calendar_payload["MRData"]["RaceTable"]["Races"]
+        now = datetime.now(timezone.utc)
+        for race in races:
+            start = parse_race_datetime(race)
+            if start is None or start <= now:
+                raise
+        if not races and has_standings:
+            raise
+
+        print(f"No race results published yet for {season}.")
+        return {}
+    return last_race_from(payload)
+
+
 def calendar_from(payload: dict, tz: ZoneInfo) -> tuple[list[dict], dict]:
     races = payload.get("MRData", {}).get("RaceTable", {}).get("Races", [])
     now = datetime.now(timezone.utc)
@@ -386,7 +410,7 @@ def render_last_race(data: dict, destination: Path, tz: ZoneInfo):
     if not results:
         draw.text(
             (16, 120),
-            "No completed race result is available yet.",
+            NO_RESULTS_TEXT,
             font=font(24, True),
             fill=BLACK,
         )
@@ -548,7 +572,7 @@ def generate_homeassistant(data: dict, title: str) -> str:
         f"<td>{esc(r.get('time') or r.get('status'))}</td>"
         f"<td class='pts'>{esc(fmt_points(r.get('points',0)))}</td></tr>"
         for r in results[:10]
-    )
+    ) or f'<tr><td colspan="4">{NO_RESULTS_TEXT}</td></tr>'
 
     driver_leader = drivers[0] if drivers else {}
     driver_p2 = drivers[1] if len(drivers) > 1 else {}
@@ -591,7 +615,7 @@ td.pos{{width:44px;font-weight:700}}td.pts{{width:65px;text-align:right;font-wei
 .footer{{margin-top:14px;color:var(--muted);font-size:11px}}
 @media(max-width:760px){{.grid{{grid-template-columns:1fr}}.status-grid{{grid-template-columns:1fr}}header{{display:block}}}}
 </style></head><body><main>
-<header><div><h1>{esc(title)}</h1><div class="muted">Static GitHub F1 dashboard for Home Assistant</div></div><div class="muted">Updated {updated}</div></header>
+<header><div><h1>{esc(title)}</h1><div class="muted">Static GitHub F1 dashboard for Home Assistant</div></div><div class="muted">Season {esc(data.get('season', ''))} • Updated {updated}</div></header>
 <nav>
 <button class="tab active" data-panel="overview">Next race</button>
 <button class="tab" data-panel="standings">Standings</button>
@@ -662,16 +686,17 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{{
 
 
 def generate_index(data: dict) -> str:
+    last_race_note = "" if data.get("lastRace", {}).get("results") else f"<p>{NO_RESULTS_TEXT}</p>"
     updated = esc(data.get("generatedLocal", ""))
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>F1 E1002 Static Pages</title>
 <style>*{{box-sizing:border-box}}body{{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f3f3f3;color:#171717}}main{{max-width:1100px;margin:auto;padding:20px}}h1{{margin-bottom:4px}}.muted{{color:#666;font-size:12px}}.grid{{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}}.card{{background:#fff;border:1px solid #ccc;padding:12px}}img{{width:100%;display:block;border:1px solid #999}}a{{color:#111;font-weight:700}}@media(max-width:700px){{.grid{{grid-template-columns:1fr}}}}</style></head><body><main>
-<h1>F1 E1002 Static Pages</h1><div class="muted">Updated {updated}</div>
+<h1>F1 E1002 Static Pages</h1><div class="muted">Season {esc(data.get('season', ''))} • Updated {updated}</div>
 <p>This repository pre-builds F1 content so the E1002 downloads static BMP files instead of waiting for upstream rendering and data calls.</p>
 <div class="grid">
 <div class="card"><h2>Next race</h2><a href="calendar.bmp"><img src="calendar.bmp"></a></div>
 <div class="card"><h2>Teams & drivers</h2><a href="teams.bmp"><img src="teams.bmp"></a></div>
 <div class="card"><h2>Championship standings</h2><a href="standings.bmp"><img src="standings.bmp"></a></div>
-<div class="card"><h2>Last race</h2><a href="last-race.bmp"><img src="last-race.bmp"></a></div>
+<div class="card"><h2>Last race</h2><a href="last-race.bmp"><img src="last-race.bmp" alt="Last race summary"></a>{last_race_note}</div>
 </div><p><a href="homeassistant.html">Open the Home Assistant F1 dashboard</a></p>
 </main></body></html>'''
 
@@ -716,12 +741,11 @@ def main():
     calendar_payload = fetch_json(f"{JOLPICA_BASE}/{season}.json")
     driver_payload = fetch_json(f"{JOLPICA_BASE}/{season}/driverstandings.json")
     constructor_payload = fetch_json(f"{JOLPICA_BASE}/{season}/constructorstandings.json")
-    last_payload = fetch_json(f"{JOLPICA_BASE}/{season}/last/results.json")
 
     calendar, next_race = calendar_from(calendar_payload, tz)
     driver_standings = driver_standings_from(driver_payload)
     constructor_standings = constructor_standings_from(constructor_payload)
-    last_race = last_race_from(last_payload)
+    last_race = fetch_last_race(season, calendar_payload, bool(driver_standings or constructor_standings))
 
     now_utc = datetime.now(timezone.utc)
     now_local = now_utc.astimezone(tz)
