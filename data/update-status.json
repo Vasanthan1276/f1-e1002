@@ -1,11 +1,11 @@
 {
   "status": "ok",
-  "generatedAt": "2027-01-02T02:43:03.235042+00:00",
-  "generatedLocal": "Sat 02 Jan 2027, 10:43 AM",
+  "generatedAt": "2027-01-02T02:48:34.863253+00:00",
+  "generatedLocal": "Sat 02 Jan 2027, 10:48 AM",
   "season": 2027,
   "sourceState": {
-    "calendar": "updated",
-    "teams": "updated"
+    "calendar": "unchanged",
+    "teams": "unchanged"
   },
   "outputs": [
     "calendar.bmp",
